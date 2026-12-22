@@ -1,4 +1,4 @@
-const isNode = require("detect-node");
+const isNode = require("./isNode.js");
 
 /**
  * @param {string} msg
