@@ -34,6 +34,11 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
+      # standalone: pnpm comes with its own runtime, independent from the node version of the matrix
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+          standalone: true
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.version }}
@@ -52,11 +57,11 @@ jobs:
           ls -la
           ls -la node_modules || true
 
-      - uses: actions/cache/restore@v6 # https://github.com/actions/cache/blob/main/examples.md#node---yarn
+      - uses: actions/cache/restore@v6 # https://github.com/actions/cache/blob/main/examples.md#node---yarn (the same idea, pnpm-lock.yaml)
         id: restore-cache
         with:
           path: node_modules
-          key: ${{ runner.os }}-yarn-${{ hashFiles('**/yarn.lock') }}
+          key: ${{ runner.os }}-pnpm-${{ hashFiles('pnpm-lock.yaml') }}
 
       - name: test if cache revived?
         run: |
@@ -65,8 +70,8 @@ jobs:
           ls -la
           ls -la node_modules || true
 
-      - name: Yarn install
-        run: /bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn
+      - name: pnpm install
+        run: /bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm install --frozen-lockfile
 
       - uses: actions/cache/save@v6 # https://github.com/actions/cache/blob/main/caching-strategies.md#reusing-primary-key-from-restore-cache-as-input-to-save-action
         with:

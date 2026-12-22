@@ -56,7 +56,8 @@ rm -rf .release-please-manifest.json
 rm -rf RELEASE.md
 rm -rf CHANGELOG.md
 rm -rf testall.sh
-rm -rf yarn.lock
+rm -rf pnpm-lock.yaml
+rm -rf pnpm-workspace.yaml
 
 (
     /bin/bash jasmine/clean_node_modules.sh 

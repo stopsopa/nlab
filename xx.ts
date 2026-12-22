@@ -142,39 +142,39 @@ if [ "\${NODE_API_PORT}" = "" ]; then
   echo NODE_API_PORT not defined
   exit 1
 fi
-node node_modules/.bin/nodemon -e js,html server.js --log 15 --port "\${NODE_API_PORT}"
+node_modules/.bin/nodemon -e js,html server.js --log 15 --port "\${NODE_API_PORT}"
 `,
       description: `test server`,
       confirm: false,
     },
-    [`yarn`]: {
+    [`pnpm`]: {
       command: `
 set -e
 cat <<EEE
 
-/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn
+/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm install
 
 EEE
 read -n 1
 
-/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn
-npm run prepare
+/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm install
+pnpm exec husky install
 `,
-      description: `test server`,
+      description: `install dev dependencies (package.dev.json) with pnpm`,
       confirm: false,
     },
-    [`npm pack`]: {
+    [`pnpm pack`]: {
       command: `
 set -e
-npm pack
+pnpm pack
 `,
-      description: `npm pack`,
+      description: `pnpm pack`,
       confirm: false,
     },
     [`style list`]: {
       command: `
 set -e
-/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn style:list	
+/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm run style:list	
 `,
       description: `style list`,
       confirm: false,
@@ -182,7 +182,7 @@ set -e
     [`style check`]: {
       command: `
 set -e
-/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn style:check	
+/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm run style:check	
 `,
       description: `style check`,
       confirm: false,
@@ -190,7 +190,7 @@ set -e
     [`style fix`]: {
       command: `
 set -e
-/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn style:fix	
+/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm run style:fix	
 `,
       description: `style fix`,
       confirm: false,

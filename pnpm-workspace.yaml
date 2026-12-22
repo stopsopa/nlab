@@ -1,0 +1,5 @@
+# pnpm doesn't run install scripts of dependencies unless listed here
+allowBuilds:
+  esbuild: true # downloads binary for the platform - bundling of jasmine tests
+  playwright: true # downloads browsers - jasmine tests in the browser
+  fsevents: false # optional native file watcher of old chokidar (forever), not needed

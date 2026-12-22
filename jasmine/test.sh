@@ -245,7 +245,7 @@ if [ "${?}" != "0" ]; then
   exit 1
 fi
 
-NODE_OPTIONS="" node node_modules/.bin/esbuild --help 1> /dev/null 2> /dev/null
+NODE_OPTIONS="" node_modules/.bin/esbuild --help 1> /dev/null 2> /dev/null
 
 if [ "${?}" != "0" ]; then
 

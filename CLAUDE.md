@@ -16,11 +16,12 @@ The library is designed with:
 
 ### Installing Dependencies
 
-The project uses a unique package file swapping mechanism for development:
+The project uses pnpm only (no yarn, no npm lock files) and a unique package file swapping mechanism for development.
+`pnpm-lock.yaml` is built from `package.dev.json`, `pnpm-workspace.yaml` lists dependencies allowed to run install scripts:
 
 ```bash
 # Install development dependencies (uses package.dev.json)
-/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn
+/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm install
 ```
 
 This swaps `package.json` with `package.dev.json` temporarily during installation, which contains development dependencies like Playwright, Express, etc.
@@ -74,13 +75,13 @@ Test files follow the pattern `*.jasmine.js` or `*.jasmine.unit.js`. The test ru
 
 ```bash
 # Check code formatting
-yarn style:check
+/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm run style:check
 
 # Fix code formatting
-yarn style:fix
+/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm run style:fix
 
 # List files with formatting issues
-yarn style:list
+/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm run style:list
 ```
 
 Uses Prettier with configuration in `prettier.config.cjs`.
@@ -174,7 +175,7 @@ import promiseall from 'nlab/promiseall';
 ### CI/CD Flow
 
 1. **Test Job** (runs on Node 20, 22, 24):
-   - Restores/saves yarn cache
+   - Restores/saves node_modules cache (key: pnpm-lock.yaml)
    - Installs dependencies using `swap-files-v2.sh`
    - Pulls Playwright Docker image (Node 22 only)
    - Runs node:test unit tests

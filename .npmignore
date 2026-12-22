@@ -5,7 +5,8 @@ Makefile
 /tests/
 /test.sh
 /server.js
-/yarn.lock
+/pnpm-lock.yaml
+/pnpm-workspace.yaml
 node_modules
 /controller/
 /tests/public/

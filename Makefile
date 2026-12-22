@@ -7,23 +7,23 @@ c: # run local server to browse coverage
 cc: # run local server for general testing
 	@nodemon -e js,html server.js --log 15
 
-yarn:
-	/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn
+pnpm:
+	/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm install
 
 j: # just run tests once
 	@/bin/bash test.sh --help
 
 nt: # test .npmignore
-	@npm pack
+	@pnpm pack
 
 style_list:
-	/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn style:list	
+	/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm run style:list	
 
 style_check:
-	/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn style:check	
+	/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm run style:check	
 
 style_fix:
-	/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn style:fix	
+	/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- pnpm run style:fix	
 
 testall:
 	/bin/bash testall.sh	
