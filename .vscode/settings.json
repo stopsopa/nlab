@@ -12,7 +12,8 @@
     "migrations/": true,
     "/dist/": true,
     "/var/": true,
-    "var/": true
+    "var/": true,
+    "**/__linked": true
   },
   "files.watcherExclude": {
     ".git/": true,
@@ -24,7 +25,9 @@
     "migrations/": true,
     "/dist/": true,
     "/var/": true,
-    "var/": true
+    "var/": true,
+    "**/__linked/**": true
   },
-  "debug.javascript.autoAttachFilter": "always" // https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_auto-attach
+  "debug.javascript.autoAttachFilter": "always", // https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_auto-attach
+  "git.repositoryScanIgnoredFolders": ["node_modules", "__linked"]
 }
