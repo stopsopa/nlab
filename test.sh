@@ -13,11 +13,13 @@
 #
 # NOTICE: files *.jasmine.unit.js are NOT picked up by default yet, these still use jasmine/jest style
 #         globals (expect) and are executed in the browser by jasmine/test.sh.
+#         Files *.jasmine.unit.ts ARE picked up: written for node:test + node:assert and executed in both
+#         environments (in the browser through shims jasmine/lib/node-test.ts and jasmine/lib/node-assert.ts).
 #
 # Usage (from any directory, script goes to its own directory first):
 #
 #   /bin/bash test.sh
-#       all tests/**/*.unit.js and tests/**/*.unit.ts (except *.jasmine.unit.*) + coverage
+#       all tests/**/*.unit.js and tests/**/*.unit.ts (except *.jasmine.unit.js) + coverage
 #       tests in typescript are executed directly by node (type stripping, node >= 22.18)
 #   /bin/bash test.sh --help
 #   /bin/bash test.sh tests/nlab/cmd.unit.js
@@ -141,7 +143,7 @@ while [[ "${#}" -gt 0 ]]; do
       if [[ -d "${1}" ]]; then
         while IFS="\n" read -r LINE; do
           FILES+=("${LINE}")
-        done <<< "$(find "${1}" -type f \( -name '*.unit.js' -o -name '*.unit.ts' \) ! -name '*.jasmine.unit.*' | sort)"
+        done <<< "$(find "${1}" -type f \( -name '*.unit.js' -o -name '*.unit.ts' \) ! -name '*.jasmine.unit.js' | sort)"
       elif [[ -f "${1}" ]]; then
         FILES+=("${1}")
       else
@@ -158,7 +160,7 @@ done
 if [[ "${#FILES[@]}" = "0" ]]; then
   while IFS="\n" read -r LINE; do
     FILES+=("${LINE}")
-  done <<< "$(find tests -type f \( -name '*.unit.js' -o -name '*.unit.ts' \) ! -name '*.jasmine.unit.*' | sort)"
+  done <<< "$(find tests -type f \( -name '*.unit.js' -o -name '*.unit.ts' \) ! -name '*.jasmine.unit.js' | sort)"
 fi
 
 if [[ "${FILES[0]}" = "" ]]; then

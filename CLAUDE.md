@@ -47,7 +47,9 @@ This swaps `package.json` with `package.dev.json` temporarily during installatio
 JUST_TESTS=true /bin/bash test.sh
 ```
 
-Test files follow the pattern `*.unit.js` / `*.unit.ts` and are located in the `tests/` directory. New tests and new libraries are written in TypeScript (reference: `src/extractJson.ts`, `tests/nlab/extractJson.unit.ts`).
+Test files follow the pattern `*.unit.js` / `*.unit.ts` and are located in the `tests/` directory. New tests and new libraries are written in TypeScript (reference: `src/extractJson.ts`, `tests/nlab/extractJson.jasmine.unit.ts`).
+
+A test named `*.jasmine.unit.ts` is written once for `node:test` + `node:assert` and runs in both environments: in node by `test.sh` and in the browser by `jasmine/test.sh`, where `jasmine/esbuild.js` replaces these two modules with `jasmine/lib/node-test.ts` and `jasmine/lib/node-assert.ts` (shims on top of jasmine, compared with real `node:assert` in `tests/jasmine/node-assert.unit.ts`). Name it `*.unit.ts` when it should run in node only.
 
 **Jasmine Tests (Browser/Playwright):**
 
@@ -65,7 +67,7 @@ NODE_API_PORT=4273 /bin/bash jasmine/test.sh --env .env -- --target docker
 /bin/bash jasmine/test.sh --env .env --stay
 ```
 
-Test files follow the pattern `*.jasmine.js` or `*.jasmine.unit.js`. The test runner:
+Test files follow the pattern `*.jasmine.js`, `*.jasmine.unit.js`, `*.jasmine.ts` or `*.jasmine.unit.ts`. The test runner:
 1. Bundles test files using esbuild
 2. Launches a Koa server serving project files
 3. Runs tests in Playwright browser context
@@ -132,7 +134,7 @@ Uses Prettier with configuration in `prettier.config.cjs`.
   - CI uses `bash/swap-files-v2.sh` to swap files during install
 
 - **`test.sh`** - node:test runner (no config file)
-  - Runs `transpile.sh` first, then `tests/**/*.unit.js` and `tests/**/*.unit.ts` (`*.jasmine.unit.js` not yet, browser only for now)
+  - Runs `transpile.sh` first, then `tests/**/*.unit.js` and `tests/**/*.unit.ts` including `*.jasmine.unit.ts` (`*.jasmine.unit.js` not yet, browser only for now)
   - Collects coverage from `src/**` on node >= 22 (text table + `coverage/lcov.info`)
 
 - **`tsconfig.json`** - TypeScript configuration for type checking
@@ -217,7 +219,7 @@ import promiseall from 'nlab/promiseall';
 
 1. Create new file in `src/` in TypeScript (e.g., `src/myutil.ts`), export with `export = myutil;`
 2. Run `/bin/bash transpile.sh`: generates `src/myutil.js` and `src/myutil.d.ts` next to it (commit both, never edit by hand)
-3. Create unit test in TypeScript `tests/nlab/myutil.unit.ts` (node:test + node:assert, import `nlab/myutil.js`)
+3. Create unit test in TypeScript `tests/nlab/myutil.jasmine.unit.ts` (node:test + node:assert, import `nlab/myutil.js`), `tests/nlab/myutil.unit.ts` when it can't run in the browser
 4. Update `README.md` with usage examples
 5. Exports are automatically handled via wildcard in `package.json`
 
