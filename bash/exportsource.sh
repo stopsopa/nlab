@@ -18,6 +18,10 @@ if [ ! -f "${1}" ]; then
   exit 1
 fi
 
+# make path absolute: "source .env" (path without slash) searches directories from PATH first
+# and only then current directory, so some other .env found through PATH would be loaded instead
+set -- "$(cd "$(dirname "${1}")" && pwd)/$(basename "${1}")" "${2}"
+
 if [ "${2}" = "" ]; then
 
 #https://stackoverflow.com/a/8574392
