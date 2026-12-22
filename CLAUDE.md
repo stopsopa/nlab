@@ -185,10 +185,13 @@ import promiseall from 'nlab/promiseall';
 2. **GitHub Pages Job**:
    - Deploys coverage reports and badges
 
-3. **NPM Job** (master branch only):
-   - Installs semantic-release
-   - Publishes new versions to NPM registry
-   - Uses conventional commit messages for versioning
+3. **release-please Job** (master branch only):
+   - Keeps the release pull request `chore(master): release x.y.z` up to date
+   - After its merge creates the tag and the GitHub release
+
+4. **NPM Job** (only when a release was created):
+   - `npm publish` with trusted publishing (OIDC, no NPM_TOKEN)
+   - Details in `RELEASE.md`
 
 ### Environment Variables
 
@@ -204,7 +207,7 @@ import promiseall from 'nlab/promiseall';
 
 - Uses Husky for git hooks (commit message linting)
 - Commitlint with conventional commits (@commitlint/config-conventional)
-- Semantic-release for automated versioning
+- release-please for automated versioning (see `RELEASE.md`)
 - Tests must pass before commits via pre-commit hook
 
 ## Common Patterns

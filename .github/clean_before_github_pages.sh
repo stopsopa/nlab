@@ -51,7 +51,10 @@ rm -rf playwright.config.js
 rm -rf playwright.sh
 rm -rf prettier.config.cjs
 rm -rf README.md
-rm -rf release.config.js
+rm -rf release-please-config.json
+rm -rf .release-please-manifest.json
+rm -rf RELEASE.md
+rm -rf CHANGELOG.md
 rm -rf testall.sh
 rm -rf yarn.lock
 
