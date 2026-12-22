@@ -37,3 +37,11 @@ pull-docker-image.sh
 index.html
 /server.cert
 /server.key
+/.claude/
+AGENTS.md
+CLAUDE.md
+CONTEXT.md
+ai.md
+/__linked/
+__linked.json
+tsconfig.json
