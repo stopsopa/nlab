@@ -4,6 +4,7 @@
 #
 # What it does:
 #   1. loads .env and validates NODE_API_HOST, NODE_API_PORT, CRASH_PORT
+#      then runs transpile.sh: src/**/*.ts -> .js + .d.ts next to it (tests import generated .js)
 #   2. starts two instances of tests/server.js (NODE_API_PORT and CRASH_PORT), needed by lightFetch tests
 #   3. runs "node --test" one file at a time (servers are shared between test files)
 #   4. on node >= 22 collects coverage of src/** : text table on stdout (parsed by bash/node/coverage-badge.js)
@@ -16,7 +17,8 @@
 # Usage (from any directory, script goes to its own directory first):
 #
 #   /bin/bash test.sh
-#       all tests/**/*.unit.js (except *.jasmine.unit.js) + coverage
+#       all tests/**/*.unit.js and tests/**/*.unit.ts (except *.jasmine.unit.*) + coverage
+#       tests in typescript are executed directly by node (type stripping, node >= 22.18)
 #   /bin/bash test.sh --help
 #   /bin/bash test.sh tests/nlab/cmd.unit.js
 #       just one file
@@ -139,7 +141,7 @@ while [[ "${#}" -gt 0 ]]; do
       if [[ -d "${1}" ]]; then
         while IFS="\n" read -r LINE; do
           FILES+=("${LINE}")
-        done <<< "$(find "${1}" -type f -name '*.unit.js' ! -name '*.jasmine.unit.js' | sort)"
+        done <<< "$(find "${1}" -type f \( -name '*.unit.js' -o -name '*.unit.ts' \) ! -name '*.jasmine.unit.*' | sort)"
       elif [[ -f "${1}" ]]; then
         FILES+=("${1}")
       else
@@ -156,7 +158,7 @@ done
 if [[ "${#FILES[@]}" = "0" ]]; then
   while IFS="\n" read -r LINE; do
     FILES+=("${LINE}")
-  done <<< "$(find tests -type f -name '*.unit.js' ! -name '*.jasmine.unit.js' | sort)"
+  done <<< "$(find tests -type f \( -name '*.unit.js' -o -name '*.unit.ts' \) ! -name '*.jasmine.unit.*' | sort)"
 fi
 
 if [[ "${FILES[0]}" = "" ]]; then
@@ -187,6 +189,8 @@ else
 fi
 
 set -e
+
+/bin/bash transpile.sh
 
 if [[ "${JUST_TESTS}" = "" ]]; then
   node "bash/node/is-port-free.js" "${NODE_API_HOST}:${NODE_API_PORT}" --verbose

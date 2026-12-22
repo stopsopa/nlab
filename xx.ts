@@ -100,6 +100,13 @@ set -e
       description: `all tests: test.sh (node:test) then jasmine/test.sh (browser)`,
       confirm: false,
     },
+    [`transpile`]: {
+      command: `
+set -e
+/bin/bash transpile.sh "\${@}"
+`,
+      description: `src/**/*.ts -> .js + .d.ts next to it (tsc). Argument --check fails when generated files were stale`,
+    },
     [`jasmine`]: {
       command: `
 set -e   

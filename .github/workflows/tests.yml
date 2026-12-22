@@ -1,5 +1,5 @@
 # Tests + release with Conventional Commits (release-please), see RELEASE.md:
-#   1. every push: job "test" (node 20, 22, 24), job "github-pages" (coverage badge)
+#   1. every push: job "test" (node 22, 24), job "github-pages" (coverage badge)
 #   2. push to master: job "release-please" reads the commits since the last release and keeps a pull request
 #      "chore(master): release x.y.z" up to date - version bump (feat = minor, fix = patch, "!" = major) of
 #      package.json and CHANGELOG.md
@@ -30,7 +30,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [20, 22, 24] # https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs
+        version: [22, 24] # tests written in typescript are executed by node directly: type stripping, node >= 22.18 # https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
@@ -82,6 +82,9 @@ jobs:
         if: matrix.version == 22
         run: |
           /bin/bash .github/pull-docker-image.sh
+
+      - name: generated src/*.js and src/*.d.ts are up to date with src/*.ts
+        run: /bin/bash transpile.sh --check
 
       - name: UNIT TESTS
         run: |

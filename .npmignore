@@ -4,6 +4,7 @@ Makefile
 /docs/
 /tests/
 /test.sh
+/transpile.sh
 /server.js
 /pnpm-lock.yaml
 /pnpm-workspace.yaml

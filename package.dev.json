@@ -35,6 +35,7 @@
     "qs": "^6.10.1",
     "serve-index": "^1.9.1",
     "sjcl": "^1.0.8",
-    "socket.io": "^2.2.0"
+    "socket.io": "^2.2.0",
+    "typescript": "^5.9.3"
   }
 }

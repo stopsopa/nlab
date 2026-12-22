@@ -47,7 +47,7 @@ This swaps `package.json` with `package.dev.json` temporarily during installatio
 JUST_TESTS=true /bin/bash test.sh
 ```
 
-Test files follow the pattern `*.unit.js` and are located in the `tests/` directory.
+Test files follow the pattern `*.unit.js` / `*.unit.ts` and are located in the `tests/` directory. New tests and new libraries are written in TypeScript (reference: `src/extractJson.ts`, `tests/nlab/extractJson.unit.ts`).
 
 **Jasmine Tests (Browser/Playwright):**
 
@@ -132,7 +132,7 @@ Uses Prettier with configuration in `prettier.config.cjs`.
   - CI uses `bash/swap-files-v2.sh` to swap files during install
 
 - **`test.sh`** - node:test runner (no config file)
-  - Runs `tests/**/*.unit.js` (`*.jasmine.unit.js` not yet, browser only for now)
+  - Runs `transpile.sh` first, then `tests/**/*.unit.js` and `tests/**/*.unit.ts` (`*.jasmine.unit.js` not yet, browser only for now)
   - Collects coverage from `src/**` on node >= 22 (text table + `coverage/lcov.info`)
 
 - **`tsconfig.json`** - TypeScript configuration for type checking
@@ -174,7 +174,7 @@ import promiseall from 'nlab/promiseall';
 
 ### CI/CD Flow
 
-1. **Test Job** (runs on Node 20, 22, 24):
+1. **Test Job** (runs on Node 22, 24):
    - Restores/saves node_modules cache (key: pnpm-lock.yaml)
    - Installs dependencies using `swap-files-v2.sh`
    - Pulls Playwright Docker image (Node 22 only)
@@ -215,9 +215,9 @@ import promiseall from 'nlab/promiseall';
 
 ### Adding New Utilities
 
-1. Create new file in `src/` (e.g., `src/myutil.js`)
-2. Add TypeScript definitions (e.g., `src/myutil.d.ts`)
-3. Create unit test in `tests/nlab/myutil.unit.js`
+1. Create new file in `src/` in TypeScript (e.g., `src/myutil.ts`), export with `export = myutil;`
+2. Run `/bin/bash transpile.sh`: generates `src/myutil.js` and `src/myutil.d.ts` next to it (commit both, never edit by hand)
+3. Create unit test in TypeScript `tests/nlab/myutil.unit.ts` (node:test + node:assert, import `nlab/myutil.js`)
 4. Update `README.md` with usage examples
 5. Exports are automatically handled via wildcard in `package.json`
 
