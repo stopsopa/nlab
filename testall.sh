@@ -1,7 +1,7 @@
 
 set -e
 
-/bin/bash jest.sh
+/bin/bash test.sh
 
 /bin/bash jasmine/test.sh --env .env
 

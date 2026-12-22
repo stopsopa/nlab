@@ -10,7 +10,7 @@ The library is designed with:
 - Simple, focused utility functions exported individually
 - TypeScript definitions for all exports
 - Minimal dependencies (qs, md5, sjcl, inspc)
-- Comprehensive test coverage using Jest and Jasmine
+- Comprehensive test coverage using node.js builtin test runner (node:test + node:assert) and Jasmine (browser)
 
 ## Development Commands
 
@@ -23,30 +23,27 @@ The project uses a unique package file swapping mechanism for development:
 /bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn
 ```
 
-This swaps `package.json` with `package.dev.json` temporarily during installation, which contains development dependencies like Jest, Playwright, Express, etc.
+This swaps `package.json` with `package.dev.json` temporarily during installation, which contains development dependencies like Playwright, Express, etc.
 
 ### Running Tests
 
-**Unit Tests (Jest):**
+**Unit Tests (node:test):**
 
 ```bash
 # Run all unit tests with coverage
-/bin/bash jest.sh
+/bin/bash test.sh
 
 # Watch mode - reruns changed tests
-/bin/bash jest.sh --watch
-
-# Watch all tests
-/bin/bash jest.sh --watchAll
+/bin/bash test.sh --watch
 
 # Run specific test file or directory
-/bin/bash jest.sh tests/nlab/delay.unit.js
+/bin/bash test.sh tests/nlab/delay.unit.js
 
 # Filter tests by name pattern
-/bin/bash jest.sh -t 'filter test'
+/bin/bash test.sh -t 'filter test'
 
 # Skip server setup (faster for library tests)
-JEST_JUST_TESTS=true /bin/bash jest.sh
+JUST_TESTS=true /bin/bash test.sh
 ```
 
 Test files follow the pattern `*.unit.js` and are located in the `tests/` directory.
@@ -98,8 +95,7 @@ Uses Prettier with configuration in `prettier.config.cjs`.
   - Individual exports via `package.json` exports field
 
 - **`tests/`** - Test files organized by type
-  - `tests/nlab/` - Unit tests for utilities (Jest)
-  - `tests/jest/` - Jest-specific test utilities
+  - `tests/nlab/` - Unit tests for utilities (node:test)
   - `tests/server.js` - Test server for integration tests
   - Test files use `.unit.js` or `.jasmine.js` suffixes
 
@@ -128,17 +124,15 @@ Uses Prettier with configuration in `prettier.config.cjs`.
 - **`.env`** - Environment variables for test servers
   - `NODE_API_HOST`, `NODE_API_PORT` - Test API server config
   - `CRASH_PORT` - Secondary test server port
-  - `JEST_COVERAGE_PORT` - Coverage server port
 
 - **`package.json`** vs **`package.dev.json`**
   - `package.json` - Production dependencies only (published to NPM)
-  - `package.dev.json` - Development dependencies (Jest, Playwright, etc.)
+  - `package.dev.json` - Development dependencies (Playwright, etc.)
   - CI uses `bash/swap-files-v2.sh` to swap files during install
 
-- **`jest.config.js`** - Jest configuration
-  - Requires `TYPE=unit` environment variable or test path argument
-  - Collects coverage from `src/**/*.{js,jsx}`
-  - Uses custom snapshot resolver
+- **`test.sh`** - node:test runner (no config file)
+  - Runs `tests/**/*.unit.js` (`*.jasmine.unit.js` not yet, browser only for now)
+  - Collects coverage from `src/**` on node >= 22 (text table + `coverage/lcov.info`)
 
 - **`tsconfig.json`** - TypeScript configuration for type checking
 
@@ -165,10 +159,10 @@ import promiseall from 'nlab/promiseall';
 
 ### Test Infrastructure
 
-**Jest Tests:**
+**node:test Tests:**
 - Run in Node.js environment
 - Start test servers on ports defined in `.env`
-- Use `--runInBand` to prevent parallel execution conflicts
+- Use `--test-concurrency=1` to prevent parallel execution conflicts
 - Coverage reports generated to `coverage/` directory
 
 **Jasmine Tests:**
@@ -179,12 +173,12 @@ import promiseall from 'nlab/promiseall';
 
 ### CI/CD Flow
 
-1. **Test Job** (runs on Node 16, 18, 20):
+1. **Test Job** (runs on Node 20, 22, 24):
    - Restores/saves yarn cache
    - Installs dependencies using `swap-files-v2.sh`
-   - Pulls Playwright Docker image (Node 20 only)
-   - Runs Jest unit tests
-   - Runs Jasmine tests (Node 20 only)
+   - Pulls Playwright Docker image (Node 22 only)
+   - Runs node:test unit tests
+   - Runs Jasmine tests (Node 22 only)
    - Generates coverage badge
    - Uploads artifacts for GitHub Pages
 
@@ -204,8 +198,7 @@ import promiseall from 'nlab/promiseall';
 - `CRASH_PORT` - Secondary test server port (e.g., 8087)
 
 **Optional:**
-- `JEST_JUST_TESTS=true` - Skip starting test servers (faster for pure unit tests)
-- `TYPE=unit` - Specify test type for Jest
+- `JUST_TESTS=true` - Skip starting test servers (faster for pure unit tests)
 
 ### Git Workflow
 
@@ -228,10 +221,10 @@ import promiseall from 'nlab/promiseall';
 
 ```bash
 # Fast iteration on pure functions (no server needed)
-JEST_JUST_TESTS=true /bin/bash jest.sh --watch
+JUST_TESTS=true /bin/bash test.sh --watch
 
 # Full test suite with servers
-/bin/bash jest.sh tests/nlab/your-test.unit.js
+/bin/bash test.sh tests/nlab/your-test.unit.js
 
 # Browser-based tests
 /bin/bash jasmine/test.sh --env .env --test tests/your-test.jasmine.js -- --target docker
@@ -239,7 +232,7 @@ JEST_JUST_TESTS=true /bin/bash jest.sh --watch
 
 ### Debugging
 
-- Jest tests: Use `--verbose` flag (default in jest.sh)
+- node:test tests: pass any node flag through test.sh, e.g. `--test-only`
 - Jasmine tests: Use `--stay` flag to keep server running for manual browser testing
 - Server logs: Check `jasmine/var/*.log` for Koa server output
 - Test server URLs: Printed to console when servers start

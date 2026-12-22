@@ -39,9 +39,7 @@ rm -rf .vscode
 rm -rf bash
 rm -rf commitlint.config.js
 rm -rf controller
-rm -rf jest.config.js
-rm -rf jest.sh
-rm -rf jest.snapshotResolver.js
+rm -rf test.sh
 rm -rf LICENSE
 rm -rf Makefile
 rm -rf package.dev.json

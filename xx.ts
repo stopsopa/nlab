@@ -76,9 +76,7 @@ cat <<EEE
   🐙 GitHub: $(git ls-remote --get-url origin | awk '{\$1=\$1};1' | tr -d '\\n' | sed -E 's/git@github\\.com:([^/]+)\\/(.+)\\.git/https:\\/\\/github.com\\/\\1\\/\\2/g')
 
   test server http://0.0.0.0:\${NODE_API_PORT}
-      # uncomment JEST_JUST_TESTS=true for testing without servers
-
-  coverage server http://0.0.0.0:\${JEST_COVERAGE_PORT}
+      # uncomment JUST_TESTS=true for testing without servers
 
 EEE
 
@@ -89,9 +87,9 @@ EEE
     [`test.sh`]: {
       command: `
 set -e
-/bin/bash jest.sh --help
+/bin/bash test.sh --help
 `,
-      description: `coverage server`,
+      description: `help of test.sh - unit tests with node:test`,
       confirm: false,
     },
     [`testall.sh`]: {
@@ -99,7 +97,7 @@ set -e
 set -e
 /bin/bash testall.sh 
 `,
-      description: `coverage server`,
+      description: `all tests: test.sh (node:test) then jasmine/test.sh (browser)`,
       confirm: false,
     },
     [`jasmine`]: {
@@ -133,21 +131,7 @@ NODE_API_PORT=4273 /bin/bash jasmine/test.sh ${S}${S}
 
 EEE
 `,
-      description: `helper script running all unit jest tests`,
-      confirm: false,
-    },
-    [`coverage`]: {
-      command: `
-set -e
-source .env
-cat <<EEE
-
-    open "file://$(realpath "coverage/index.html")"
-
-EEE
-read -p "\n      Press enter to continue\n"
-open "file://$(realpath "coverage/index.html")"
-`,
+      description: `helper script running jasmine tests in the browser`,
       confirm: false,
     },
     [`test server`]: {

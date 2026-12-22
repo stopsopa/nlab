@@ -1,3 +1,7 @@
+const { describe, it } = require("node:test");
+
+const assert = require("node:assert");
+
 // import iterateStreamLineByLine from "nlab/iterateStreamLineByLine";
 const iterateStreamLineByLine = require("nlab/iterateStreamLineByLine.js");
 
@@ -39,7 +43,7 @@ describe("iterateStreamLineByLine", () => {
       },
     );
 
-    expect(output).toEqual(["line1\\n", "line2\\n", "line3", "<end>"]);
+    assert.deepStrictEqual(output, ["line1\\n", "line2\\n", "line3", "<end>"]);
   });
 
   it("no newlines - restult odd number of splits", async () => {
@@ -52,7 +56,7 @@ describe("iterateStreamLineByLine", () => {
       output.push(transformLineEnds(line));
     });
 
-    expect(output).toEqual(["line1"]);
+    assert.deepStrictEqual(output, ["line1"]);
   });
 
   // it("file", async () => {
@@ -65,7 +69,7 @@ describe("iterateStreamLineByLine", () => {
   //     output.push(transformLineEnds(line));
   //   });
 
-  //   expect(output).toEqual(["abc\\n", "def\\n", "ghi"]);
+  //   assert.deepStrictEqual(output, ["abc\\n", "def\\n", "ghi"]);
   // });
 
   it("\\r\\n", async () => {
@@ -78,7 +82,7 @@ describe("iterateStreamLineByLine", () => {
       output.push(transformLineEnds(line));
     });
 
-    expect(output).toEqual(["\\r\\n", "\\r\\n", "line1\\r\\n", "line2\\r\\n", "line3\\r\\n", "\\r\\n"]);
+    assert.deepStrictEqual(output, ["\\r\\n", "\\r\\n", "line1\\r\\n", "line2\\r\\n", "line3\\r\\n", "\\r\\n"]);
   });
 
   it("\\r\\n", async () => {
@@ -91,7 +95,7 @@ describe("iterateStreamLineByLine", () => {
       output.push(transformLineEnds(line));
     });
 
-    expect(output).toEqual(["\\r", "line1\\r\\n", "line2\\n", "line3\\n"]);
+    assert.deepStrictEqual(output, ["\\r", "line1\\r\\n", "line2\\n", "line3\\n"]);
   });
 
   it("empty leftover - when chunk ends exactly at line boundary", async () => {
@@ -104,7 +108,7 @@ describe("iterateStreamLineByLine", () => {
       output.push(transformLineEnds(line));
     });
 
-    expect(output).toEqual(["line1\\n"]);
+    assert.deepStrictEqual(output, ["line1\\n"]);
   });
 
   it("try else in ternary", async () => {
@@ -117,6 +121,6 @@ describe("iterateStreamLineByLine", () => {
       output.push(transformLineEnds(line));
     });
 
-    expect(output).toEqual([]); // Just one complete line with newline
+    assert.deepStrictEqual(output, []); // Just one complete line with newline
   });
 });

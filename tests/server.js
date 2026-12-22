@@ -1,6 +1,7 @@
 const express = require("express");
 
-const spdy = require("spdy");
+// native https instead of spdy: spdy (http-deceiver) crashes on node 24 with "No such module: http_parser"
+const https = require("https");
 
 const fs = require("fs");
 
@@ -153,7 +154,7 @@ function createServer(protocol = "http") {
 
   let server;
   if (protocol === "https") {
-    server = spdy.createServer(
+    server = https.createServer(
       {
         key: fs.readFileSync(`./server.key`),
         cert: fs.readFileSync(`./server.cert`),

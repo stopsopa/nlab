@@ -1,6 +1,8 @@
-const lightFetch = require("nlab/lightFetch");
+const { describe, it } = require("node:test");
 
-require("dotenv-up")(3, true, "test/nlab/lightFetch.js");
+const assert = require("node:assert");
+
+const lightFetch = require("nlab/lightFetch");
 
 function fetchMock(url, opt) {
   const endpoint = `${process.env.NODE_API_PROTOCOL}://${process.env.NODE_API_HOST}:${process.env.NODE_API_PORT}${url}`;
@@ -33,18 +35,18 @@ function cleanHeaders(req) {
 //   jest.setTimeout(30000);
 // } catch (e) {}
 
-it(`REPO_COVERALLS_URL https url`, (done) => {
-  expect(typeof process.env.REPO_COVERALLS_URL === "string").toEqual(true);
+it(`REPO_COVERALLS_URL https url`, (t, done) => {
+  assert.deepStrictEqual(typeof process.env.REPO_COVERALLS_URL === "string", true);
 
-  expect(Boolean(process.env.REPO_COVERALLS_URL.trim())).toEqual(true);
+  assert.deepStrictEqual(Boolean(process.env.REPO_COVERALLS_URL.trim()), true);
 
-  expect(/^https:\/\//.test(process.env.REPO_COVERALLS_URL)).toEqual(true);
+  assert.deepStrictEqual(/^https:\/\//.test(process.env.REPO_COVERALLS_URL), true);
 
   done();
 });
 
 describe(`lightFetch`, () => {
-  it(`lightFetch process.env.REPO_COVERALLS_URL`, (done) => {
+  it(`lightFetch process.env.REPO_COVERALLS_URL`, (t, done) => {
     (async function () {
       try {
         const res = await lightFetch(process.env.REPO_COVERALLS_URL);
@@ -52,9 +54,9 @@ describe(`lightFetch`, () => {
         // delete res.body;
         // console.log(JSON.stringify(res, null, 4));
 
-        expect(res.status).toEqual(200);
+        assert.deepStrictEqual(res.status, 200);
 
-        expect(/text\/html/.test(res?.headers?.[`content-type`])).toEqual(true);
+        assert.deepStrictEqual(/text\/html/.test(res?.headers?.[`content-type`]), true);
 
         done();
       } catch (e) {
@@ -63,14 +65,14 @@ describe(`lightFetch`, () => {
     })();
   });
 
-  it(`lightFetch - json-valid`, (done) => {
+  it(`lightFetch - json-valid`, (t, done) => {
     (async function () {
       try {
         const res = await fetchMock(`/json-valid`);
 
         cleanHeaders(res);
 
-        expect(res).toEqual({
+        assert.deepStrictEqual(res, {
           status: 200,
           headers: {
             "content-type": "application/json; charset=utf-8",
@@ -85,7 +87,7 @@ describe(`lightFetch`, () => {
     })();
   });
 
-  it(`lightFetch - json-valid - decode`, (done) => {
+  it(`lightFetch - json-valid - decode`, (t, done) => {
     (async function () {
       try {
         const res = await fetchMock(`/json-valid`, {
@@ -94,7 +96,7 @@ describe(`lightFetch`, () => {
 
         cleanHeaders(res);
 
-        expect(res).toEqual({
+        assert.deepStrictEqual(res, {
           status: 200,
           headers: {
             "content-type": "application/json; charset=utf-8",
@@ -109,7 +111,7 @@ describe(`lightFetch`, () => {
     })();
   });
 
-  it(`lightFetch - json/invalid/with/header - decode`, (done) => {
+  it(`lightFetch - json/invalid/with/header - decode`, (t, done) => {
     (async function () {
       try {
         await fetchMock(`/json/invalid/with/header`, {
@@ -120,14 +122,14 @@ describe(`lightFetch`, () => {
       } catch (e) {
         const es = String(e);
 
-        expect(es.includes("JSON.parse(response body) error: SyntaxError: ")).toEqual(true);
+        assert.deepStrictEqual(es.includes("JSON.parse(response body) error: SyntaxError: "), true);
 
         done();
       }
     })();
   });
 
-  it(`lightFetch - pass json`, (done) => {
+  it(`lightFetch - pass json`, (t, done) => {
     (async function () {
       try {
         const res = await fetchMock(`/pass`, {
@@ -140,7 +142,7 @@ describe(`lightFetch`, () => {
 
         cleanHeaders(res);
 
-        expect(res).toEqual({
+        assert.deepStrictEqual(res, {
           status: 200,
           headers: {
             "content-type": "application/json; charset=utf-8",
@@ -161,7 +163,7 @@ describe(`lightFetch`, () => {
     })();
   });
 
-  it(`lightFetch - pass json cyclical object`, (done) => {
+  it(`lightFetch - pass json cyclical object`, (t, done) => {
     (async function () {
       try {
         const data = {};
@@ -175,14 +177,14 @@ describe(`lightFetch`, () => {
 
         done(`test error: should reject`);
       } catch (e) {
-        expect(String(e).includes("Converting circular structure")).toEqual(true);
+        assert.deepStrictEqual(String(e).includes("Converting circular structure"), true);
 
         done();
       }
     })();
   });
 
-  it(`lightFetch - fail through promiseResolvingStatusCodes`, (done) => {
+  it(`lightFetch - fail through promiseResolvingStatusCodes`, (t, done) => {
     (async function () {
       try {
         await fetchMock(`/json-valid`, {
@@ -193,14 +195,14 @@ describe(`lightFetch`, () => {
 
         done(`test error: should reject`);
       } catch (e) {
-        expect(String(e).includes("Not resolving response status code")).toEqual(true);
+        assert.deepStrictEqual(String(e).includes("Not resolving response status code"), true);
 
         done();
       }
     })();
   });
 
-  it(`lightFetch - promiseResolvingStatusCodes throw`, (done) => {
+  it(`lightFetch - promiseResolvingStatusCodes throw`, (t, done) => {
     (async function () {
       try {
         await fetchMock(`/timeout`, {
@@ -211,7 +213,8 @@ describe(`lightFetch`, () => {
 
         done(`test error: should reject`);
       } catch (e) {
-        expect(String(e).includes("lib.request end method error: Error: promiseResolvingStatusCodes throw")).toEqual(
+        assert.deepStrictEqual(
+          String(e).includes("lib.request end method error: Error: promiseResolvingStatusCodes throw"),
           true,
         );
 
@@ -220,7 +223,7 @@ describe(`lightFetch`, () => {
     })();
   });
 
-  it(`lightFetch - timeout`, (done) => {
+  it(`lightFetch - timeout`, (t, done) => {
     (async function () {
       try {
         await fetchMock(`/timeout`, {
@@ -233,28 +236,28 @@ describe(`lightFetch`, () => {
 
         done(`test error: should reject`);
       } catch (e) {
-        expect(String(e).includes("timeout (30ms)")).toEqual(true);
+        assert.deepStrictEqual(String(e).includes("timeout (30ms)"), true);
 
         done();
       }
     })();
   });
 
-  it(`lightFetch - crash`, (done) => {
+  it(`lightFetch - crash`, (t, done) => {
     (async function () {
       try {
         await fetchCrash(`/crash`);
 
         done(`test error: should reject`);
       } catch (e) {
-        expect(String(e).includes("socket hang up")).toEqual(true);
+        assert.deepStrictEqual(String(e).includes("socket hang up"), true);
 
         done();
       }
     })();
   });
 
-  it(`lightFetch - noBody`, (done) => {
+  it(`lightFetch - noBody`, (t, done) => {
     (async function () {
       try {
         const res = await fetchMock("/pass", {
@@ -267,7 +270,7 @@ describe(`lightFetch`, () => {
 
         cleanHeaders(res);
 
-        expect(res).toEqual({
+        assert.deepStrictEqual(res, {
           status: 200,
           headers: {
             "content-type": "application/json; charset=utf-8",
@@ -281,14 +284,14 @@ describe(`lightFetch`, () => {
     })();
   });
 
-  it(`lightFetch - error not url`, (done) => {
+  it(`lightFetch - error not url`, (t, done) => {
     (async function () {
       try {
         await fetchMock("path should start with slash");
 
         done(`test error: should reject`);
       } catch (e) {
-        expect(String(e).includes("Invalid URL")).toEqual(true);
+        assert.deepStrictEqual(String(e).includes("Invalid URL"), true);
 
         done();
       }
@@ -298,7 +301,7 @@ describe(`lightFetch`, () => {
   /**
    * Some edge cases coverage tests
    */
-  it(`lightFetch - not valid parameter`, (done) => {
+  it(`lightFetch - not valid parameter`, (t, done) => {
     (async function () {
       try {
         await fetchMock("/xxx", {
@@ -307,14 +310,17 @@ describe(`lightFetch`, () => {
 
         done(`test error: should reject`);
       } catch (e) {
-        expect(String(e).includes(`key 'notvalidparam' is not on the list of allowed parameters method`)).toEqual(true);
+        assert.deepStrictEqual(
+          String(e).includes(`key 'notvalidparam' is not on the list of allowed parameters method`),
+          true,
+        );
 
         done();
       }
     })();
   });
 
-  it(`lightFetch - debugRequest param is not a string`, (done) => {
+  it(`lightFetch - debugRequest param is not a string`, (t, done) => {
     (async function () {
       try {
         await fetchMock("/pass", {
@@ -323,14 +329,14 @@ describe(`lightFetch`, () => {
 
         done(`test error: should reject`);
       } catch (e) {
-        expect(String(e).includes(`debugRequest is not a string`)).toEqual(true);
+        assert.deepStrictEqual(String(e).includes(`debugRequest is not a string`), true);
 
         done();
       }
     })();
   });
 
-  it(`lightFetch - method param is not a string`, (done) => {
+  it(`lightFetch - method param is not a string`, (t, done) => {
     (async function () {
       try {
         await fetchMock("/pass", {
@@ -339,14 +345,14 @@ describe(`lightFetch`, () => {
 
         done(`test error: should reject`);
       } catch (e) {
-        expect(String(e).includes(`method is not a string`)).toEqual(true);
+        assert.deepStrictEqual(String(e).includes(`method is not a string`), true);
 
         done();
       }
     })();
   });
 
-  it(`lightFetch - method GET but still body provided`, (done) => {
+  it(`lightFetch - method GET but still body provided`, (t, done) => {
     (async function () {
       try {
         await fetchMock("/pass", {
@@ -357,16 +363,17 @@ describe(`lightFetch`, () => {
 
         done(`test error: should reject`);
       } catch (e) {
-        expect(
+        assert.deepStrictEqual(
           String(e).includes(`since you have specified the body for request probably method shouldn't be GET`),
-        ).toEqual(true);
+          true,
+        );
 
         done();
       }
     })();
   });
 
-  it(`lightFetch - debugRequest = reqb`, (done) => {
+  it(`lightFetch - debugRequest = reqb`, (t, done) => {
     (async function () {
       try {
         await fetchMock("/pass", {
@@ -380,7 +387,7 @@ describe(`lightFetch`, () => {
     })();
   });
 
-  it(`lightFetch - opt is not an object`, (done) => {
+  it(`lightFetch - opt is not an object`, (t, done) => {
     (async function () {
       try {
         await fetchMock("/pass", false);
@@ -392,7 +399,7 @@ describe(`lightFetch`, () => {
     })();
   });
 
-  it(`lightFetch - url with get params`, (done) => {
+  it(`lightFetch - url with get params`, (t, done) => {
     (async function () {
       try {
         const res = await fetchMock("/pass?get=param&test=true", {
@@ -410,7 +417,7 @@ describe(`lightFetch`, () => {
 
         cleanHeaders(res);
 
-        expect(res).toEqual({
+        assert.deepStrictEqual(res, {
           status: 200,
           headers: {
             "content-type": "application/json; charset=utf-8",
@@ -434,7 +441,7 @@ describe(`lightFetch`, () => {
     })();
   });
 
-  it(`lightFetch - decodeJson = true, valid json`, (done) => {
+  it(`lightFetch - decodeJson = true, valid json`, (t, done) => {
     (async function () {
       try {
         const res = await fetchMock("/json/valid/with/no/header", {
@@ -443,7 +450,7 @@ describe(`lightFetch`, () => {
 
         cleanHeaders(res);
 
-        expect(res).toEqual({
+        assert.deepStrictEqual(res, {
           status: 200,
           headers: {},
           body: {
@@ -458,7 +465,7 @@ describe(`lightFetch`, () => {
     })();
   });
 
-  it(`lightFetch - decodeJson = 'header', valid json`, (done) => {
+  it(`lightFetch - decodeJson = 'header', valid json`, (t, done) => {
     (async function () {
       try {
         const res = await fetchMock("/json/valid/with/no/header", {
@@ -467,7 +474,7 @@ describe(`lightFetch`, () => {
 
         cleanHeaders(res);
 
-        expect(res).toEqual({
+        assert.deepStrictEqual(res, {
           status: 200,
           headers: {},
           body: '{"no":"header"}',
@@ -480,7 +487,7 @@ describe(`lightFetch`, () => {
     })();
   });
 
-  it(`lightFetch - decodeJson = true, invalid json`, (done) => {
+  it(`lightFetch - decodeJson = true, invalid json`, (t, done) => {
     (async function () {
       try {
         await fetchMock("/json/invalid/with/no/header", {
@@ -489,14 +496,14 @@ describe(`lightFetch`, () => {
 
         done(`test error: should reject`);
       } catch (e) {
-        expect(String(e).includes(`SyntaxError: `)).toEqual(true);
+        assert.deepStrictEqual(String(e).includes(`SyntaxError: `), true);
 
         done();
       }
     })();
   });
 
-  it(`lightFetch - decodeJson = 'header', invalid json`, (done) => {
+  it(`lightFetch - decodeJson = 'header', invalid json`, (t, done) => {
     (async function () {
       try {
         const res = await fetchMock("/json/invalid/with/no/header", {
@@ -505,7 +512,7 @@ describe(`lightFetch`, () => {
 
         cleanHeaders(res);
 
-        expect(res).toEqual({
+        assert.deepStrictEqual(res, {
           status: 200,
           headers: {},
           body: '{"ok":true',

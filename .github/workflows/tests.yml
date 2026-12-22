@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [18, 20, 22] # https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs
+        version: [20, 22, 24] # https://docs.github.com/en/actions/using-jobs/using-a-matrix-for-your-jobs
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v3
@@ -75,7 +75,7 @@ jobs:
           set -e
           set -o pipefail
           mkdir -p coverage
-          /bin/bash jest.sh | tee coverage/for-coverage-badge.log
+          /bin/bash test.sh | tee coverage/for-coverage-badge.log
 
       - name: JASMINE TESTS
         if: matrix.version == 22

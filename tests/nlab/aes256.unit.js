@@ -1,12 +1,12 @@
+const { describe, it } = require("node:test");
+
+const assert = require("node:assert");
+
 const aes256 = require("nlab/aes256.js");
 
 const unique = require("nlab/unique.js");
 
-try {
-  jest.setTimeout(100);
-} catch (e) {}
-
-it(`aes256 - simple`, (done) => {
+it(`aes256 - simple`, (t, done) => {
   const c = aes256(`password`);
 
   const msg = `message`;
@@ -15,14 +15,14 @@ it(`aes256 - simple`, (done) => {
 
   const dec = c.decrypt(enc);
 
-  expect(enc).not.toEqual(msg);
+  assert.notDeepStrictEqual(enc, msg);
 
-  expect(dec).toEqual(msg);
+  assert.deepStrictEqual(dec, msg);
 
   done();
 });
 
-it(`aes256 - long`, (done) => {
+it(`aes256 - long`, (t, done) => {
   const c = aes256(`password`);
 
   let msg = `message `;
@@ -35,9 +35,9 @@ it(`aes256 - long`, (done) => {
 
   const dec = c.decrypt(enc);
 
-  expect(enc).not.toEqual(msg);
+  assert.notDeepStrictEqual(enc, msg);
 
-  expect(dec).toEqual(msg);
+  assert.deepStrictEqual(dec, msg);
 
   done();
 });

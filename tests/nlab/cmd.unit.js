@@ -1,3 +1,7 @@
+const { describe, it } = require("node:test");
+
+const assert = require("node:assert");
+
 // const cmd from 'nlab/cmd';
 
 const cmd = require("../../src/cmd");
@@ -20,7 +24,7 @@ describe("cmd", () => {
 
     // console.log("data", JSON.stringify(data, null, 2));
 
-    expect(data).toEqual({
+    assert.deepStrictEqual(data, {
       cmd: ["node", "tests/nlab/cmdcli.js", "--test1"],
       stdout: "hhhhhhhhh\n",
       stderr: "",
@@ -28,7 +32,7 @@ describe("cmd", () => {
     });
   });
 
-  it("stderr", (done) => {
+  it("stderr", (t, done) => {
     (async function () {
       try {
         const env = { ...process.env };
@@ -45,7 +49,7 @@ describe("cmd", () => {
 
         // console.log("data", JSON.stringify(err, null, 2));
 
-        expect(err).toEqual({
+        assert.deepStrictEqual(err, {
           cmd: ["node", "tests/nlab/cmdcli.js", "--exit1"],
           stdout: "aaaaaaaaa\n",
           stderr: "bbbbbbbbb\n",
@@ -57,7 +61,7 @@ describe("cmd", () => {
     })();
   });
 
-  it("timeout", (done) => {
+  it("timeout", (t, done) => {
     (async function () {
       try {
         const env = { ...process.env };
@@ -75,7 +79,7 @@ describe("cmd", () => {
 
         // console.log("data", JSON.stringify(err, null, 2));
 
-        expect(err).toEqual({
+        assert.deepStrictEqual(err, {
           cmd: ["node", "tests/nlab/cmdcli.js", "--timeout"],
           stdout: "cccccccccc\nSIGTERM\n",
           stderr: "ddddddddd\n",
@@ -87,7 +91,7 @@ describe("cmd", () => {
     })();
   });
 
-  it("error", (done) => {
+  it("error", (t, done) => {
     (async function () {
       try {
         const env = { ...process.env };
@@ -108,7 +112,7 @@ describe("cmd", () => {
 
         // console.log("data", JSON.stringify(err, null, 2));
 
-        expect(err).toEqual({
+        assert.deepStrictEqual(err, {
           cmd: ["non_existing_program"],
           stdout: "",
           stderr: "",
@@ -139,7 +143,7 @@ describe("cmd", () => {
 
     // console.log("data", JSON.stringify(data, null, 2));
 
-    expect(data).toEqual({
+    assert.deepStrictEqual(data, {
       cmd: ["node", "tests/nlab/cmdcli.js", "--test1"],
       stdout: "hhhhhhhhh\n",
       stderr: "",
@@ -163,7 +167,7 @@ describe("cmd", () => {
 
       //   console.log("data", JSON.stringify(err, null, 2));
 
-      expect(err).toEqual({
+      assert.deepStrictEqual(err, {
         name: "Error",
         message: "cmd.js error: cmd is an empty string",
       });
@@ -189,7 +193,7 @@ describe("cmd", () => {
 
       //   console.log("data", JSON.stringify(err, null, 2));
 
-      expect(err).toEqual({
+      assert.deepStrictEqual(err, {
         name: "Error",
         message: "cmd.js error: cmd is not an array",
       });
@@ -212,7 +216,7 @@ describe("cmd", () => {
 
       //   console.log("data", JSON.stringify(err, null, 2));
 
-      expect(err).toEqual({
+      assert.deepStrictEqual(err, {
         name: "Error",
         message: "cmd.js error: cmd is an empty array",
       });
@@ -231,7 +235,7 @@ describe("cmd", () => {
 
     // console.log("data", JSON.stringify(data, null, 2));
 
-    expect(data).toEqual({
+    assert.deepStrictEqual(data, {
       cmd: ["node", "tests/nlab/cmdcli.js", "--test1"],
       stdout: "hhhhhhhhh\n",
       stderr: "",
@@ -239,7 +243,7 @@ describe("cmd", () => {
     });
   });
 
-  it("no options", (done) => {
+  it("no options", (t, done) => {
     (async function () {
       try {
         const env = { ...process.env };
@@ -256,7 +260,7 @@ describe("cmd", () => {
 
         // console.log("data", JSON.stringify(err, null, 2));
 
-        expect(err).toEqual({
+        assert.deepStrictEqual(err, {
           cmd: ["non_existing_program"],
           stdout: "",
           stderr: "",

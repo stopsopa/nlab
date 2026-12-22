@@ -11,7 +11,7 @@ yarn:
 	/bin/bash bash/swap-files-v2.sh package.json package.dev.json -- yarn
 
 j: # just run tests once
-	@/bin/bash jest.sh --help
+	@/bin/bash test.sh --help
 
 nt: # test .npmignore
 	@npm pack

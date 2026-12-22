@@ -3,7 +3,7 @@ Makefile
 *.tgz
 /docs/
 /tests/
-/jest.sh
+/test.sh
 /server.js
 /yarn.lock
 node_modules
@@ -16,12 +16,10 @@ prettier*
 package.dev.json
 testall.sh
 playwright*
-jest*
 xx.ts
 /jasmine
 release.config.js
 commitlint.config.js
-jest.config.js
 /.husky/
 playwright.sh
 /.idea/
