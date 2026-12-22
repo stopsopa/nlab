@@ -45,7 +45,10 @@ rl.on("line", (file) => {
     path: path.dirname(file),
   };
 
-  const jasmineFile = `${p.path}${path.sep}${p.base}.jasmine-esbuild.${p.ext}`;
+  // esbuild always emits .js, also for tests written in typescript
+  const ext = ["ts", "mts", "cts", "tsx", "jsx"].includes(p.ext) ? "js" : p.ext;
+
+  const jasmineFile = `${p.path}${path.sep}${p.base}.jasmine-esbuild.${ext}`;
 
   let final = jasmineFile;
 

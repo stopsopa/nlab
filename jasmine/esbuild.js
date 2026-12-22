@@ -11,6 +11,8 @@ const readline = require("readline");
 // import readline from "readline";
 
 const esbuild = require("esbuild");
+
+const path = require("path");
 // import esbuild from "esbuild";
 
 function promiseStdin() {
@@ -50,6 +52,13 @@ function promiseStdin() {
     jsxFactory: "React.createElement",
     jsxFragment: "React.Fragment",
     loader: { ".js": "jsx" },
+    // tests written for the node.js builtin test runner (node:test + node:assert) get the same interface
+    // in the browser, implemented on top of jasmine. Both *.js and *.ts (types stripped by esbuild) tests.
+    alias: {
+      "node:test": path.resolve(__dirname, "lib", "node-test.ts"),
+      "node:assert": path.resolve(__dirname, "lib", "node-assert.ts"),
+      "node:assert/strict": path.resolve(__dirname, "lib", "node-assert.ts"),
+    },
     metafile: true,
     allowOverwrite: true, // Added allowOverwrite option
   };

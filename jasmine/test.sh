@@ -12,6 +12,8 @@
 #
 #     All above is done in following phases:
 #     - looks for all test files by globs "*.jasmine.js" or "*.jasmine.unit.js" (patterns might be changed with --find argument)
+#       (also "*.jasmine.ts" and "*.jasmine.unit.ts": tests in typescript written for node:test + node:assert,
+#        in the bundle these two modules are replaced by jasmine/lib/node-test.ts and jasmine/lib/node-assert.ts)
 #       - optionally you can also filter list of found files with --filter argument (grep example provided below)
 #       - you might also specify your own single file using --test argument
 #     - then it process each of found test files via esbuild to *.jasmine-esbuild.js
@@ -37,7 +39,7 @@
 #        
 #        
 # you can change default pattern to 'find' program, the default is :
-#                   -name "*.jasmine.js" -o -name "*.jasmine.unit.js"
+#                   -name "*.jasmine.js" -o -name "*.jasmine.unit.js" -o -name "*.jasmine.ts" -o -name "*.jasmine.unit.ts"
 # for example to skip looking for '*.jasmine.js' files run:
 #     /bin/bash jasmine/test.sh --env .env --find '-name "*.jasmine.unit.js"' -- --target docker
 #     
@@ -96,7 +98,7 @@ STAY="0"
 ENVFILE=""
 PARAMS=""
 FILTER=""
-FIND='-name "*.jasmine.js" -o -name "*.jasmine.unit.js"'
+FIND='-name "*.jasmine.js" -o -name "*.jasmine.unit.js" -o -name "*.jasmine.ts" -o -name "*.jasmine.unit.ts"'
 TEST=""
 _EVAL=""
 function quote {
