@@ -17,7 +17,7 @@ package.dev.json
 testall.sh
 playwright*
 jest*
-xx.cjs
+xx.ts
 /jasmine
 release.config.js
 commitlint.config.js
