@@ -43,6 +43,7 @@ Visit http://stopsopa.github.io/nlab/
 - [negotiatePort](#negotiateport)
 - [ms](#ms)
 - [cachePromiseInterval](#cachepromiseinterval)
+- [extractJson](#extractjson)
 
 <!-- tocstop -->
 
@@ -1135,3 +1136,29 @@ const fetchCrash2 = (args, data) => {
 
 // end of case 4
 ```
+
+# extractJson
+
+Finds JSON objects and arrays embedded in any text and returns where they are: list of `[startindex, endindex]`
+(`endindex` is exclusive). Broken JSON is passed over.
+
+```javascript
+import extractJson from "nlab/extractJson";
+
+const extractJson = require("nlab/extractJson");
+
+const str = 'abc {"a":1} def [1,2] ghi {"broken":} end';
+
+const list = extractJson(str);
+
+console.log(list);
+// [[4, 11], [16, 21]]
+
+console.log(list.map(([start, end]) => JSON.parse(str.slice(start, end))));
+// [{ a: 1 }, [1, 2]]
+```
+
+- only objects and arrays are reported, not standalone numbers, strings, `true`, `false`, `null`
+- strict JSON: every reported range is accepted by `JSON.parse()`
+- valid JSON nested in the broken one is still found: `{"a": [1,2], oops}` -> `[[6, 11]]`
+- ranges never overlap, the outermost valid JSON wins
