@@ -99,7 +99,7 @@ const values: [string, () => unknown][] = [
   ["{x:1}", () => ({ x: 1 })],
   ["Date(0)", () => new Date(0)],
   ["Date(1)", () => new Date(1)],
-  ["Date(NaN)", () => new Date(NaN)],
+  // no invalid date (new Date(NaN)) here: versions of node disagree if two of them are deep strict equal
   ["/a/", () => /a/],
   ["/a/g", () => /a/g],
   ["/b/", () => /b/],

@@ -204,8 +204,9 @@ function isDeepStrictEqual(a: unknown, b: unknown, memo?: Map<object, Set<object
   set.add(b);
 
   if (a instanceof Date && b instanceof Date) {
-    // two invalid dates are not equal in node (NaN !== NaN)
-    if (a.getTime() !== b.getTime()) {
+    // two invalid dates are equal here, like in newer node. Versions of node disagree:
+    // older (22, 24.13) compare NaN !== NaN and report them as not equal
+    if (!Object.is(a.getTime(), b.getTime())) {
       return false;
     }
   }
